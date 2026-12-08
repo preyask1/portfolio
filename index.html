@@ -1727,6 +1727,8 @@
     }
 
     .st-card.cta {
+      grid-column: 1 / -1;
+      min-height: 0;
       background: var(--accent);
       border-color: var(--accent);
       color: #000;
@@ -2189,8 +2191,14 @@
             <span class="st-vl">AI hackathon winner, now standard in the global PMO</span>
             <span class="st-t">Delay Prediction System<i aria-hidden="true">→</i></span>
           </a>
+          <a class="st-card" href="#leave" aria-haspopup="dialog">
+            <span class="st-top cap"><span>08</span><span>No-code · Power Automate</span></span>
+            <span class="st-v tnum">0</span>
+            <span class="st-vl">manual leave updates: a daily digest now reaches clients in their Teams chat</span>
+            <span class="st-t">Automated Leave Digest<i aria-hidden="true">→</i></span>
+          </a>
           <a class="st-card cta" href="#contact">
-            <span class="st-top cap"><span>08</span><span>Next</span></span>
+            <span class="st-top cap"><span>09</span><span>Next</span></span>
             <span class="st-v">Your team?</span>
             <span class="st-vl">Open to remote and hybrid roles</span>
             <span class="st-t">Get in touch<i aria-hidden="true">→</i></span>
@@ -2242,6 +2250,7 @@
           <ul class="chips">
             <li class="chip">Process mapping · BPMN, SIPOC</li>
             <li class="chip">Workflow redesign</li>
+            <li class="chip">Power Automate · Teams</li>
             <li class="chip own">In-house ERP · hand-coded</li>
             <li class="chip">ERP · Ginesys, SAP, Oracle</li>
             <li class="chip">Warehouse management</li>
@@ -2403,7 +2412,7 @@
   <!-- Story details -->
   <dialog class="story" id="scotri" aria-labelledby="scotri-t">
     <div class="st-bar">
-      <span class="cap">Project 01 / 07</span>
+      <span class="cap">Project 01 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
@@ -2498,7 +2507,7 @@
 
   <dialog class="story" id="erp" aria-labelledby="erp-t">
     <div class="st-bar">
-      <span class="cap">Project 02 / 07</span>
+      <span class="cap">Project 02 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
@@ -2552,7 +2561,7 @@
 
   <dialog class="story" id="intake" aria-labelledby="intake-t">
     <div class="st-bar">
-      <span class="cap">Project 03 / 07</span>
+      <span class="cap">Project 03 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
@@ -2606,7 +2615,7 @@
 
   <dialog class="story" id="ops" aria-labelledby="ops-t">
     <div class="st-bar">
-      <span class="cap">Project 04 / 07</span>
+      <span class="cap">Project 04 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
@@ -2685,7 +2694,7 @@
 
   <dialog class="story" id="prism" aria-labelledby="prism-t">
     <div class="st-bar">
-      <span class="cap">Project 05 / 07</span>
+      <span class="cap">Project 05 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
@@ -2733,7 +2742,7 @@
 
   <dialog class="story" id="saas" aria-labelledby="saas-t">
     <div class="st-bar">
-      <span class="cap">Project 06 / 07</span>
+      <span class="cap">Project 06 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
@@ -2791,7 +2800,7 @@
 
   <dialog class="story" id="predictor" aria-labelledby="predictor-t">
     <div class="st-bar">
-      <span class="cap">Project 07 / 07</span>
+      <span class="cap">Project 07 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
@@ -2824,6 +2833,80 @@
       </div>
       <div class="st-nav cap">
         <a class="link" href="#saas">← Global SaaS Portfolio</a>
+        <a class="link" href="#leave">Automated Leave Digest →</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="story" id="leave" aria-labelledby="leave-t">
+    <div class="st-bar">
+      <span class="cap">Project 08 / 08</span>
+      <button class="pill st-close" type="button">Close</button>
+    </div>
+    <div class="st-in">
+      <p class="f-no cap"><span class="dot"></span>Project 08</p>
+      <h2 class="f-title" id="leave-t">Automated Leave <span class="grey">Digest for Teams</span></h2>
+      <ul class="tags cap">
+          <li>No-code</li>
+          <li>Power Automate</li>
+          <li>Microsoft Teams</li>
+      </ul>
+      <p class="lead">Our clients sit in another organisation and rarely checked the team's leave calendar, so they often didn't know who was out. I built a no-code automation that tells them every weekday morning, in the Teams chat they already use.</p>
+      <div class="bl">
+        <div>
+          <h4>Context</h4>
+          <ul>
+            <li>The team recorded leave as <b>Outlook calendar events</b>, which worked internally</li>
+            <li>External clients rarely checked their calendars, and keeping them informed meant manual messages</li>
+          </ul>
+        </div>
+        <div>
+          <h4>What I built</h4>
+          <ul>
+            <li>A <b>Power Automate</b> flow that reads a shared Team Leave Tracker calendar at <b>09:00 IST, Monday to Friday</b></li>
+            <li>Posts one <b>Adaptive Card</b> to the Teams group chat shared with the client, with three sections: <b>Out today</b>, <b>Starting tomorrow</b> and <b>Coming up (next 7 days)</b></li>
+            <li>Says so when nobody is on leave, so a quiet day is still visible</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Design decisions</h4>
+          <ul>
+            <li><b>Scheduled digest over per-event alerts:</b> event triggers fired several times per event and sent empty dates on deletion. Reading the live calendar removed duplicates, and deleted leave simply drops out</li>
+            <li>Events whose subject starts with <b>CANCELLED</b> are excluded everywhere</li>
+            <li>Dates computed in <b>IST</b> and converted to UTC for the query; all-day end dates corrected so leave ending Thursday shows as Thursday</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Problems solved</h4>
+          <ul>
+            <li>Duplicate notifications from multi-firing triggers</li>
+            <li>Malformed dates from expressions entered as plain text</li>
+            <li>Invalid card JSON from joining raw event objects instead of text lines</li>
+            <li>Posting to a group chat that includes members of another organisation</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Results</h4>
+          <ul>
+            <li>Clients see who is out today, tomorrow and this week, <b>where they already work</b></li>
+            <li><b>No manual updates</b> or reminders needed from the team</li>
+            <li>No code and no licences beyond <b>Microsoft 365</b> and Power Automate</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Next steps</h4>
+          <ul>
+            <li>Move posting to a shared service account</li>
+            <li>Half-day and timed-leave formats, a Monday week-ahead summary, and skipping quiet days</li>
+          </ul>
+        </div>
+      </div>
+      <div class="result">
+        <span class="cap">Result</span>
+        <p>Daily leave digest for clients · Zero manual updates</p>
+      </div>
+      <div class="st-nav cap">
+        <a class="link" href="#predictor">← Delay Prediction System</a>
       </div>
     </div>
   </dialog>
