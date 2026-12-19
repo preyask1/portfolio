@@ -1663,6 +1663,62 @@
       grid-column: span 2;
     }
 
+    /* Capability groups */
+    .cap-group + .cap-group {
+      margin-top: clamp(48px, 6vw, 96px);
+    }
+
+    .cap-intro {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: clamp(4px, 1vw, 12px) clamp(4px, 1.4vw, 20px) clamp(20px, 2vw, 28px) 0;
+    }
+
+    .cap-k {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-2);
+    }
+
+    .cap-t {
+      font-size: clamp(40px, 4.4vw, 72px);
+      font-weight: 500;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .cap-t .acc {
+      color: var(--accent);
+    }
+
+    .cap-claim {
+      font-size: clamp(18px, 1.5vw, 23px);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .cap-how {
+      color: var(--ink-2);
+      font-size: 14px;
+      max-width: 40ch;
+    }
+
+    @media (max-width: 1023px) {
+      .cap-intro {
+        grid-column: 1 / -1;
+        padding-right: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cap-intro {
+        grid-column: auto;
+      }
+    }
+
     .st-top {
       display: flex;
       justify-content: space-between;
@@ -2146,57 +2202,81 @@
         <div class="sh rv">
           <p class="sh-k cap"><span class="dot"></span>01 · Work</p>
           <h2 class="sh-t">Projects</h2>
-          <p class="sh-sub">The short version is on each card. Open one for the full details.</p>
+          <p class="sh-sub">Grouped by what I do for a team: <strong>find</strong> the problem, <strong>fix</strong> it, and <strong>make it stick</strong>. Open any card for the full story.</p>
         </div>
-        <div class="st-grid rv">
-          <a class="st-card wide" href="#scotri" aria-haspopup="dialog">
-            <span class="st-top cap"><span>01</span><span>Agentic AI · Claude Agent SDK</span></span>
-            <span class="st-v tnum">20</span>
-            <span class="st-vl">users on my AI agent, read-only on live pharma data, with guardrails and evals built in</span>
-            <span class="st-t">Scotri: AI Engineering Agent<i aria-hidden="true">→</i></span>
-          </a>
-          <a class="st-card" href="#erp" aria-haspopup="dialog">
-            <span class="st-top cap"><span>02</span><span>ERP · Hand-coded</span></span>
-            <span class="st-v tnum">150<span class="s">+</span></span>
-            <span class="st-vl">people on the ERP I built, about 80% hand-coded, in use since 2017</span>
-            <span class="st-t">In-House ERP &amp; WMS<i aria-hidden="true">→</i></span>
-          </a>
-          <a class="st-card" href="#intake" aria-haspopup="dialog">
-            <span class="st-top cap"><span>03</span><span>Onboarding · Hand-coded</span></span>
-            <span class="st-v tnum">200<span class="s">+</span></span>
-            <span class="st-vl">PMs, engineers and customers on the intake app I built</span>
-            <span class="st-t">Configuration Intake App<i aria-hidden="true">→</i></span>
-          </a>
+        <div class="st-grid cap-group rv" id="find">
+          <div class="cap-intro">
+            <p class="cap-k cap"><span class="dot"></span>01</p>
+            <h3 class="cap-t">Find it<span class="acc">.</span></h3>
+            <p class="cap-claim">I find where time, money and risk are leaking, before it shows up in the numbers.</p>
+            <p class="cap-how">Process mapping, critical-path analysis and ML risk models, used to find the real bottleneck rather than the loudest one.</p>
+          </div>
           <a class="st-card" href="#ops" aria-haspopup="dialog">
-            <span class="st-top cap"><span>04</span><span>Operations · Automation</span></span>
+            <span class="st-top cap"><span>01</span><span>Operations · Automation</span></span>
             <span class="st-v tnum">80<span class="s">%</span></span>
             <span class="st-vl">more throughput, same team and infrastructure</span>
             <span class="st-t">Operations Transformation<i aria-hidden="true">→</i></span>
           </a>
-          <a class="st-card" href="#prism" aria-haspopup="dialog">
-            <span class="st-top cap"><span>05</span><span>AI tooling · Claude Code</span></span>
-            <span class="st-v tnum">50<span class="s">+</span></span>
-            <span class="st-vl">people across delivery, with effort cut from days to hours</span>
-            <span class="st-t">Prism: Token Optimiser<i aria-hidden="true">→</i></span>
-          </a>
-          <a class="st-card" href="#saas" aria-haspopup="dialog">
-            <span class="st-top cap"><span>06</span><span>Enterprise SaaS · 3 regions</span></span>
-            <span class="st-v tnum">$10<span class="s">M+</span></span>
-            <span class="st-vl">portfolio · 95% of launches on schedule</span>
-            <span class="st-t">Global SaaS Portfolio<i aria-hidden="true">→</i></span>
-          </a>
           <a class="st-card" href="#predictor" aria-haspopup="dialog">
-            <span class="st-top cap"><span>07</span><span>ML · Hackathon</span></span>
+            <span class="st-top cap"><span>02</span><span>ML · Hackathon</span></span>
             <span class="st-v tnum">#1</span>
             <span class="st-vl">AI hackathon winner, now standard in the global PMO</span>
             <span class="st-t">Delay Prediction System<i aria-hidden="true">→</i></span>
           </a>
+        </div>
+        <div class="st-grid cap-group rv" id="fix">
+          <div class="cap-intro">
+            <p class="cap-k cap"><span class="dot"></span>02</p>
+            <h3 class="cap-t">Fix it<span class="acc">.</span></h3>
+            <p class="cap-claim">Then I build the fix myself.</p>
+            <p class="cap-how">AI agents, LLM tooling, hand-coded apps and no-code automation. Working software, not a spec handed over and a wait.</p>
+          </div>
+          <a class="st-card wide" href="#scotri" aria-haspopup="dialog">
+            <span class="st-top cap"><span>03</span><span>Agentic AI · Claude Agent SDK</span></span>
+            <span class="st-v tnum">20</span>
+            <span class="st-vl">users on my AI agent, read-only on live pharma data, with guardrails and evals built in</span>
+            <span class="st-t">Scotri: AI Engineering Agent<i aria-hidden="true">→</i></span>
+          </a>
+          <a class="st-card" href="#prism" aria-haspopup="dialog">
+            <span class="st-top cap"><span>04</span><span>AI tooling · Claude Code</span></span>
+            <span class="st-v tnum">50<span class="s">+</span></span>
+            <span class="st-vl">people across delivery, with effort cut from days to hours</span>
+            <span class="st-t">Prism: Token Optimiser<i aria-hidden="true">→</i></span>
+          </a>
           <a class="st-card" href="#leave" aria-haspopup="dialog">
-            <span class="st-top cap"><span>08</span><span>No-code · Power Automate</span></span>
+            <span class="st-top cap"><span>05</span><span>No-code · Power Automate</span></span>
             <span class="st-v tnum">0</span>
             <span class="st-vl">manual leave updates: a daily digest now reaches clients in their Teams chat</span>
             <span class="st-t">Automated Leave Digest<i aria-hidden="true">→</i></span>
           </a>
+          <a class="st-card" href="#intake" aria-haspopup="dialog">
+            <span class="st-top cap"><span>06</span><span>Onboarding · Hand-coded</span></span>
+            <span class="st-v tnum">200<span class="s">+</span></span>
+            <span class="st-vl">PMs, engineers and customers on the intake app I built</span>
+            <span class="st-t">Configuration Intake App<i aria-hidden="true">→</i></span>
+          </a>
+        </div>
+        <div class="st-grid cap-group rv" id="stick">
+          <div class="cap-intro">
+            <p class="cap-k cap"><span class="dot"></span>03</p>
+            <h3 class="cap-t">Make it stick<span class="acc">.</span></h3>
+            <p class="cap-claim">And people keep using it.</p>
+            <p class="cap-how">Adoption, governance and delivery discipline, so what ships is still running years later and launches land on schedule.</p>
+          </div>
+          <a class="st-card" href="#erp" aria-haspopup="dialog">
+            <span class="st-top cap"><span>07</span><span>ERP · Hand-coded</span></span>
+            <span class="st-v tnum">150<span class="s">+</span></span>
+            <span class="st-vl">people on the ERP I built, about 80% hand-coded, in use since 2017</span>
+            <span class="st-t">In-House ERP &amp; WMS<i aria-hidden="true">→</i></span>
+          </a>
+          <a class="st-card" href="#saas" aria-haspopup="dialog">
+            <span class="st-top cap"><span>08</span><span>Enterprise SaaS · 3 regions</span></span>
+            <span class="st-v tnum">$10<span class="s">M+</span></span>
+            <span class="st-vl">portfolio · 95% of launches on schedule</span>
+            <span class="st-t">Global SaaS Portfolio<i aria-hidden="true">→</i></span>
+          </a>
+        </div>
+        <div class="st-grid cap-group rv">
           <a class="st-card cta" href="#contact">
             <span class="st-top cap"><span>09</span><span>Next</span></span>
             <span class="st-v">Your team?</span>
@@ -2412,11 +2492,11 @@
   <!-- Story details -->
   <dialog class="story" id="scotri" aria-labelledby="scotri-t">
     <div class="st-bar">
-      <span class="cap">Project 01 / 08</span>
+      <span class="cap">Project 03 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
-      <p class="f-no cap"><span class="dot"></span>Project 01</p>
+      <p class="f-no cap"><span class="dot"></span>Project 03</p>
       <h2 class="f-title" id="scotri-t">Scotri: Read-Only AI <span class="grey">Engineering Agent</span></h2>
       <ul class="tags cap">
           <li>Agentic AI</li>
@@ -2500,18 +2580,19 @@
         <p>635-test suite · ~2 min → ~2 s · Runs unattended on live production data</p>
       </div>
       <div class="st-nav cap">
-        <a class="link" href="#erp">In-House ERP &amp; WMS →</a>
+        <a class="link" href="#predictor">← Delay Prediction System</a>
+        <a class="link" href="#prism">Prism: Token Optimiser →</a>
       </div>
     </div>
   </dialog>
 
   <dialog class="story" id="erp" aria-labelledby="erp-t">
     <div class="st-bar">
-      <span class="cap">Project 02 / 08</span>
+      <span class="cap">Project 07 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
-      <p class="f-no cap"><span class="dot"></span>Project 02</p>
+      <p class="f-no cap"><span class="dot"></span>Project 07</p>
       <h2 class="f-title" id="erp-t">In-House ERP &amp; <span class="grey">Warehouse System</span></h2>
       <ul class="tags cap">
           <li>ERP</li>
@@ -2553,19 +2634,19 @@
         <p>150+ users · In use since 2017 · About 80% hand-coded</p>
       </div>
       <div class="st-nav cap">
-        <a class="link" href="#scotri">← Scotri: AI Engineering Agent</a>
-        <a class="link" href="#intake">Configuration Intake App →</a>
+        <a class="link" href="#intake">← Configuration Intake App</a>
+        <a class="link" href="#saas">Global SaaS Portfolio →</a>
       </div>
     </div>
   </dialog>
 
   <dialog class="story" id="intake" aria-labelledby="intake-t">
     <div class="st-bar">
-      <span class="cap">Project 03 / 08</span>
+      <span class="cap">Project 06 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
-      <p class="f-no cap"><span class="dot"></span>Project 03</p>
+      <p class="f-no cap"><span class="dot"></span>Project 06</p>
       <h2 class="f-title" id="intake-t">Configuration <span class="grey">Intake App</span></h2>
       <ul class="tags cap">
           <li>Customer onboarding</li>
@@ -2607,19 +2688,19 @@
         <p>200+ users · Ended rework from missed configuration</p>
       </div>
       <div class="st-nav cap">
-        <a class="link" href="#erp">← In-House ERP &amp; WMS</a>
-        <a class="link" href="#ops">Operations Transformation →</a>
+        <a class="link" href="#leave">← Automated Leave Digest</a>
+        <a class="link" href="#erp">In-House ERP &amp; WMS →</a>
       </div>
     </div>
   </dialog>
 
   <dialog class="story" id="ops" aria-labelledby="ops-t">
     <div class="st-bar">
-      <span class="cap">Project 04 / 08</span>
+      <span class="cap">Project 01 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
-      <p class="f-no cap"><span class="dot"></span>Project 04</p>
+      <p class="f-no cap"><span class="dot"></span>Project 01</p>
       <h2 class="f-title" id="ops-t">Operations <span class="grey">Transformation</span></h2>
       <ul class="tags cap">
           <li>Operations</li>
@@ -2686,19 +2767,18 @@
         <p>80% throughput, same team · 40% faster lead times · 1,800+ tickets a month</p>
       </div>
       <div class="st-nav cap">
-        <a class="link" href="#intake">← Configuration Intake App</a>
-        <a class="link" href="#prism">Prism: Token Optimiser →</a>
+        <a class="link" href="#predictor">Delay Prediction System →</a>
       </div>
     </div>
   </dialog>
 
   <dialog class="story" id="prism" aria-labelledby="prism-t">
     <div class="st-bar">
-      <span class="cap">Project 05 / 08</span>
+      <span class="cap">Project 04 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
-      <p class="f-no cap"><span class="dot"></span>Project 05</p>
+      <p class="f-no cap"><span class="dot"></span>Project 04</p>
       <h2 class="f-title" id="prism-t">Prism: LLM Token <span class="grey">Optimiser</span></h2>
       <ul class="tags cap">
           <li>AI tooling</li>
@@ -2734,19 +2814,19 @@
         <p>About 50+ users · Days → hours</p>
       </div>
       <div class="st-nav cap">
-        <a class="link" href="#ops">← Operations Transformation</a>
-        <a class="link" href="#saas">Global SaaS Portfolio →</a>
+        <a class="link" href="#scotri">← Scotri: AI Engineering Agent</a>
+        <a class="link" href="#leave">Automated Leave Digest →</a>
       </div>
     </div>
   </dialog>
 
   <dialog class="story" id="saas" aria-labelledby="saas-t">
     <div class="st-bar">
-      <span class="cap">Project 06 / 08</span>
+      <span class="cap">Project 08 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
-      <p class="f-no cap"><span class="dot"></span>Project 06</p>
+      <p class="f-no cap"><span class="dot"></span>Project 08</p>
       <h2 class="f-title" id="saas-t">Global Enterprise <span class="grey">SaaS Portfolio</span></h2>
       <ul class="tags cap">
           <li>Enterprise SaaS</li>
@@ -2792,19 +2872,18 @@
         <p>$10M+ portfolio · 95% on schedule · CSAT +12%</p>
       </div>
       <div class="st-nav cap">
-        <a class="link" href="#prism">← Prism: Token Optimiser</a>
-        <a class="link" href="#predictor">Delay Prediction System →</a>
+        <a class="link" href="#erp">← In-House ERP &amp; WMS</a>
       </div>
     </div>
   </dialog>
 
   <dialog class="story" id="predictor" aria-labelledby="predictor-t">
     <div class="st-bar">
-      <span class="cap">Project 07 / 08</span>
+      <span class="cap">Project 02 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
-      <p class="f-no cap"><span class="dot"></span>Project 07</p>
+      <p class="f-no cap"><span class="dot"></span>Project 02</p>
       <h2 class="f-title" id="predictor-t">CPM + ML Delay <span class="grey">Prediction System</span></h2>
       <ul class="tags cap">
           <li>ML</li>
@@ -2832,19 +2911,19 @@
         <p>Hackathon winner · Adopted into global PMO production</p>
       </div>
       <div class="st-nav cap">
-        <a class="link" href="#saas">← Global SaaS Portfolio</a>
-        <a class="link" href="#leave">Automated Leave Digest →</a>
+        <a class="link" href="#ops">← Operations Transformation</a>
+        <a class="link" href="#scotri">Scotri: AI Engineering Agent →</a>
       </div>
     </div>
   </dialog>
 
   <dialog class="story" id="leave" aria-labelledby="leave-t">
     <div class="st-bar">
-      <span class="cap">Project 08 / 08</span>
+      <span class="cap">Project 05 / 08</span>
       <button class="pill st-close" type="button">Close</button>
     </div>
     <div class="st-in">
-      <p class="f-no cap"><span class="dot"></span>Project 08</p>
+      <p class="f-no cap"><span class="dot"></span>Project 05</p>
       <h2 class="f-title" id="leave-t">Automated Leave <span class="grey">Digest for Teams</span></h2>
       <ul class="tags cap">
           <li>No-code</li>
@@ -2906,7 +2985,8 @@
         <p>Daily leave digest for clients · Zero manual updates</p>
       </div>
       <div class="st-nav cap">
-        <a class="link" href="#predictor">← Delay Prediction System</a>
+        <a class="link" href="#prism">← Prism: Token Optimiser</a>
+        <a class="link" href="#intake">Configuration Intake App →</a>
       </div>
     </div>
   </dialog>
